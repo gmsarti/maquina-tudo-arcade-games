@@ -15,6 +15,9 @@ class GlobalOptions(Scene):
         self.font_title = AssetManager.get_font(None, 48)
         self.font_item = AssetManager.get_font(None, 32)
         self.font_hint = AssetManager.get_font(None, 20)
+        
+        skin = SaveManager.get("current_skin", "default")
+        self.bg = AssetManager.get_image(f"skins/{skin}/ui/bg_options.png")
 
     def process_input(self, events):
         for event in events:
@@ -53,6 +56,17 @@ class GlobalOptions(Scene):
         pass
 
     def draw(self, screen):
+        # Fundo
+        if self.bg:
+            screen.blit(self.bg, (0, 0))
+        else:
+            screen.fill((15, 15, 20))
+        
+        # Overlay semi-transparente para legibilidade
+        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 130))
+        screen.blit(overlay, (0, 0))
+        
         # Título
         title_surf = self.font_title.render("OPÇÕES", True, COLOR_ACCENT)
         title_rect = title_surf.get_rect(center=(SCREEN_WIDTH // 2, 80))

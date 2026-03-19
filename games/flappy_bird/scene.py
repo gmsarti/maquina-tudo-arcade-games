@@ -11,6 +11,9 @@ class FlappyScene(Scene):
         self.level = Level()
         self.high_score = SaveManager.get("high_scores", {}).get("flappy_bird", 0)
         
+        skin = SaveManager.get("current_skin", "default")
+        self.bg = AssetManager.get_image(f"skins/{skin}/flappy/bg_sky.png")
+        
     def process_input(self, events):
         for event in events:
             if event.type == pygame.KEYDOWN:
@@ -41,8 +44,11 @@ class FlappyScene(Scene):
                 SaveManager.save()
 
     def draw(self, surface):
-        # Fundo (Futuramente AssetManager)
-        surface.fill((15, 15, 20)) 
+        # Fundo
+        if self.bg:
+            surface.blit(self.bg, (0, 0))
+        else:
+            surface.fill((15, 15, 20))
         
         self.level.draw(surface)
         

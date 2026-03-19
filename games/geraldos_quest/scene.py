@@ -13,6 +13,9 @@ class GeraldoScene(Scene):
         self.font_ui = AssetManager.get_font(None, 24)
         self.font_msg = AssetManager.get_font(None, 48)
         
+        skin = SaveManager.get("current_skin", "default")
+        self.floor_tile = AssetManager.get_image(f"skins/{skin}/geraldos_quest/floor_tile.png")
+        
     def process_input(self, events):
         for event in events:
             if event.type == pygame.KEYDOWN:
@@ -41,7 +44,15 @@ class GeraldoScene(Scene):
                 SaveManager.save()
 
     def draw(self, surface):
-        surface.fill((10, 10, 15)) # Dark background
+        # Fundo: tile do chão preenchendo toda a tela
+        if self.floor_tile:
+            tile_w = self.floor_tile.get_width()
+            tile_h = self.floor_tile.get_height()
+            for x in range(0, SCREEN_WIDTH, tile_w):
+                for y in range(0, SCREEN_HEIGHT, tile_h):
+                    surface.blit(self.floor_tile, (x, y))
+        else:
+            surface.fill((10, 10, 15))
         
         self.level.draw(surface)
         

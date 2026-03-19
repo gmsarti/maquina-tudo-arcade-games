@@ -2,6 +2,7 @@ import pygame
 from core.scene_manager import Scene
 from core.settings import COLOR_TEXT, COLOR_ACCENT, SCREEN_WIDTH, SCREEN_HEIGHT
 from core.asset_manager import AssetManager
+from core.save_manager import SaveManager
 from .game_selector import GameSelector
 from .global_options import GlobalOptions
 
@@ -15,6 +16,9 @@ class MenuScene(Scene):
         self.font_title = AssetManager.get_font("Arial", 64)
         self.font_menu = AssetManager.get_font("Arial", 32)
         self.font_footer = AssetManager.get_font("Arial", 18)
+        
+        skin = SaveManager.get("current_skin", "default")
+        self.bg = AssetManager.get_image(f"skins/{skin}/ui/bg_main_menu.png")
 
     def process_input(self, events):
         for event in events:
@@ -40,6 +44,17 @@ class MenuScene(Scene):
         pass
 
     def draw(self, screen):
+        # Fundo
+        if self.bg:
+            screen.blit(self.bg, (0, 0))
+        else:
+            screen.fill((15, 15, 20))
+        
+        # Overlay semi-transparente para legibilidade do texto
+        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 100))
+        screen.blit(overlay, (0, 0))
+        
         # Título
         title_surface = self.font_title.render("MAQUINA TUDO", True, COLOR_ACCENT)
         title_rect = title_surface.get_rect(center=(SCREEN_WIDTH // 2, 120))
