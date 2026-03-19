@@ -15,7 +15,7 @@ class LoadingScene(Scene):
         self.timer += 1
         if self.timer >= self.loading_duration:
             # Simula transição automática para o Menu
-            self.switch_to_scene(MenuScene())
+            self.switch_to_scene(MenuScene(), use_transition=True)
 
     def draw(self, screen):
         text_surface = self.font.render("CARREGANDO...", True, COLOR_TEXT)

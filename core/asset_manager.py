@@ -31,7 +31,7 @@ class AssetManager:
         key = (name, size)
         if key not in cls._fonts:
             # Tenta carregar do sistema se não for um caminho
-            if os.path.exists(name):
+            if name and os.path.exists(name):
                 cls._fonts[key] = pygame.font.Font(name, size)
             else:
                 cls._fonts[key] = pygame.font.SysFont(name, size)
