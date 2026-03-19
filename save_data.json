@@ -1,5 +1,7 @@
 {
     "volume": 50,
     "current_skin": "default",
-    "high_scores": {}
+    "high_scores": {
+        "flappy_bird": 4
+    }
 }

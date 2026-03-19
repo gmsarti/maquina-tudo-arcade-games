@@ -3,6 +3,7 @@ from core.scene_manager import Scene
 from core.asset_manager import AssetManager
 from core.settings import SCREEN_WIDTH, SCREEN_HEIGHT, COLOR_TEXT, COLOR_ACCENT
 from games.flappy_bird.scene import FlappyScene
+from games.geraldos_quest.scene import GeraldoScene
 
 class GameSelector(Scene):
     """Cena de seleção de jogos."""
@@ -10,7 +11,7 @@ class GameSelector(Scene):
         super().__init__()
         self.games = [
             {"name": "Flappy Bird", "scene": FlappyScene, "available": True},
-            {"name": "Geraldo's Quest", "scene": None, "available": False},
+            {"name": "Geraldo's Quest", "scene": GeraldoScene, "available": True},
             {"name": "Frogger", "scene": None, "available": False},
             {"name": "Junimo Kart", "scene": None, "available": False},
         ]
