@@ -8,6 +8,7 @@ class MineKartScene(Scene):
         from core.save_manager import SaveManager
         self.level = MineKartLevel()
         self.high_score = SaveManager.get("high_scores", {}).get("mine_kart", 0)
+        self.score_recorded = False
 
     def process_input(self, events):
         for event in events:
@@ -30,8 +31,9 @@ class MineKartScene(Scene):
     def update(self):
         self.level.update()
         
-        if self.level.game_over:
-            # Atualiza High Score (baseado em Score + Distância)
+        if self.level.game_over and not self.score_recorded:
+            # Atualiza High Score apenas uma vez
+            self.score_recorded = True
             final_points = self.level.score + int(self.level.distance // 100)
             if final_points > self.high_score:
                 self.high_score = final_points

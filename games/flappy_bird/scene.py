@@ -13,6 +13,8 @@ class FlappyScene(Scene):
         
         skin = SaveManager.get("current_skin", "default")
         self.bg = AssetManager.get_image(f"skins/{skin}/flappy/bg_sky.png")
+        if self.bg:
+            self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         self.ground = AssetManager.get_image(f"skins/{skin}/flappy/ground.png")
         self.ground_x = 0
         

@@ -14,17 +14,21 @@ class Kart(pygame.sprite.Sprite):
             self.image = pygame.Surface((KART_WIDTH, KART_HEIGHT))
             self.image.fill(COLOR_KART)
         
-        self.rect = self.image.get_rect(topleft=(x, y))
-        
-        # Física
-        self.y = float(y)
-        self.velocity_y = 0
-        self.is_grounded = False
-        self.jump_hold_timer = 0
-        self.is_jumping = False
+        self.rect = self.image.get_rect()
+        self.reset_physics(x, y)
         
         # Mascaras para colisão fina
         self.mask = pygame.mask.from_surface(self.image)
+
+    def reset_physics(self, x, y):
+        self.rect.topleft = (x, y)
+        self.y = float(y)
+        self.velocity_y = 0
+        self.is_grounded = False
+        self.is_jumping = False
+        self.jump_hold_timer = 0
+        self.coyote_timer = 0
+        self.jump_buffer_timer = 0
 
     def apply_gravity(self):
         # Se estiver no ar e o timer de pulo ativo, gravidade reduzida
@@ -38,11 +42,16 @@ class Kart(pygame.sprite.Sprite):
         self.rect.y = int(self.y)
 
     def jump(self):
-        if self.is_grounded:
+        # Permitir pulo se estiver no chão OU no tempo de coyote
+        if self.is_grounded or self.coyote_timer > 0:
             self.velocity_y = JUMP_FORCE
             self.is_grounded = False
             self.is_jumping = True
             self.jump_hold_timer = JUMP_HOLD_TIME
+            self.coyote_timer = 0
+        else:
+            # Senão, armazenar o pulo no buffer se ainda não estiver pulando
+            self.jump_buffer_timer = JUMP_BUFFER_TIME
 
     def cancel_jump(self):
         # Para o "boost" de gravidade reduzida ao soltar o botão
@@ -50,9 +59,23 @@ class Kart(pygame.sprite.Sprite):
         self.jump_hold_timer = 0
 
     def update(self):
+        # Decrementar timers de buffer
+        if self.coyote_timer > 0:
+            self.coyote_timer -= 1
+        if self.jump_buffer_timer > 0:
+            self.jump_buffer_timer -= 1
+
         self.apply_gravity()
         
-        # Limites da tela (morte por queda é tratada no Level)
+        # Se saiu do chão sem pular, inicia coyote timer
+        # (Isso é atualizado pelo Level após check_collisions)
+        
+        # Tentar pular se houver buffer e estiver no chão
+        if self.is_grounded and self.jump_buffer_timer > 0:
+            self.jump()
+            self.jump_buffer_timer = 0
+
+        # Limites da tela
         if self.rect.top < 0:
             self.rect.top = 0
             self.y = 0.0

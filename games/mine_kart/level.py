@@ -91,18 +91,29 @@ class MineKartLevel:
         
         for track in self.tracks:
             if self.kart.rect.colliderect(track.rect):
-                # Se o fundo do kart estava acima do topo do trilho, e agora está abaixo (ou dentro)
-                if prev_bottom <= track.rect.top + 10: # Pequena tolerância
+                # Detecção de solo: vindo de cima ou já no chão
+                # Se a velocidade for positiva (caindo) e o fundo estiver perto do topo
+                is_falling = self.kart.velocity_y >= 0
+                was_above = prev_bottom <= track.rect.top + 20
+                
+                if is_falling and was_above:
                     self.kart.rect.bottom = track.rect.top
+                    self.kart.y = float(self.kart.rect.y)
                     self.kart.velocity_y = 0
                     self.kart.is_grounded = True
                     self.kart.is_jumping = False
-                
+                    self.kart.coyote_timer = 0 # Resetar se voltou pro chão
+
                 # Colisão frontal com a lateral do trilho (parede)
                 if self.kart.rect.right > track.rect.left and prev_bottom > track.rect.top + 5:
                      # Se bater de frente em um degrau alto
                      if self.kart.rect.centerx < track.rect.left:
                         self.take_damage()
+
+        # Se não estiver no chão e não estiver pulando, e o coyote timer não estiver rodando
+        if not self.kart.is_grounded and not self.kart.is_jumping and self.kart.velocity_y > 0:
+             if self.kart.coyote_timer == 0:
+                 self.kart.coyote_timer = COYOTE_TIME
 
         # 2. Colisão com Obstáculos
         if pygame.sprite.spritecollide(self.kart, self.obstacles, True, pygame.sprite.collide_mask):
@@ -122,10 +133,8 @@ class MineKartLevel:
         if self.lives <= 0:
             self.game_over = True
         else:
-            # Resetar posição do kart ou dar invencibilidade curta
-            # Para simplificar, vamos apenas reposicionar acima do trilho mais próximo ou fixo
-            self.kart.rect.center = (100, SCREEN_HEIGHT // 2)
-            self.kart.velocity_y = 0
+            # Resetar posição do kart
+            self.kart.reset_physics(100, SCREEN_HEIGHT // 2)
 
     def draw(self, screen):
         # 1. Desenhar Fundo Parallax

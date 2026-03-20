@@ -21,6 +21,8 @@ class Level:
         
         skin = SaveManager.get("current_skin", "default")
         self.bg = AssetManager.get_image(f"skins/{skin}/frogger/board_layout.png")
+        if self.bg:
+            self.bg = pygame.transform.scale(self.bg, (COLS * GRID_SIZE, ROWS * GRID_SIZE))
         
         self.sfx_death = AssetManager.get_sound(f"skins/{skin}/frogger/sfx_death.ogg")
         self.sfx_win = AssetManager.get_sound(f"skins/{skin}/frogger/sfx_win.ogg")
