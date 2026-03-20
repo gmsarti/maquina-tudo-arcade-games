@@ -1,6 +1,23 @@
-# Máquina Tudo Arcade Games
+# Máquina Tudo Arcade Games (v0.1.0) 🕹️
 
-Suite de jogos arcade desenvolvida em Python com `pygame-ce`, otimizada para rodar em hardware de baixo custo como o Raspberry Pi 3.
+Suite de jogos arcade desenvolvida em Python com `pygame-ce`, otimizada para rodar em hardware de baixo custo como o Raspberry Pi 3. Esta versão marca a conclusão da **Fase 6** do projeto, entregando uma experiência multijogos completa e funcional.
+
+## 🎮 Jogos Incluídos
+
+Atualmente, a suíte conta com 4 jogos clássicos reimaginados:
+
+1.  **Flappy Bird**: Desvie dos canos com precisão e alcance a maior pontuação.
+2.  **Frogger**: Atravesse a rua e o rio com segurança para chegar ao seu objetivo.
+3.  **Geraldo's Quest**: Um shooter twin-stick frenético com inimigos e power-ups.
+4.  **Mine Kart**: Um runner infinito de alta velocidade em trilhos de mina.
+
+## ✨ Funcionalidades Principais
+
+-   **Seletor de Jogos**: Menu intuitivo para alternar entre os jogos disponíveis.
+-   **Navegação Fluida**: Uso da tecla `Esc` para retornar aos menus sem fechar a aplicação.
+-   **Sistema de Recordes (High Scores)**: Recordes persistentes para cada jogo.
+-   **Opções Globais**: Controle de volume e configurações de sistema.
+-   **Otimização para RPi**: Performance fluida a 60 FPS com gerenciamento eficiente de memória.
 
 ## 🚀 Como Iniciar
 
@@ -10,29 +27,29 @@ Este projeto utiliza o `uv` para gerenciamento de dependências e ambiente virtu
 - [uv](https://github.com/astral-sh/uv) instalado no sistema.
 
 ### Executando o Projeto
-Para iniciar a suíte arcade (atualmente na Fase 1: Fundação do Core):
-
 ```bash
 uv run main.py
 ```
 
-## 🧪 Testes
+## 🧪 Testes e Qualidade
 
-Os testes unitários cobrem a lógica do motor (Core), incluindo o gerenciador de cenas, assets e persistência de dados.
+O projeto conta com mais de 50 testes automatizados cobrindo:
+- Lógica dos motores de cada jogo.
+- Persistência de dados e `SaveManager`.
+- Gerenciamento de cenas e transições.
+- Navegação e tratamento de entradas críticas (`Esc`, `Enter`).
 
-Para rodar os testes:
+Para rodar os testes e ver a cobertura:
 ```bash
-uv run pytest
+uv run pytest --cov=.
 ```
 
-## 🏗️ Arquitetura (Core)
+## 🏗️ Arquitetura (v0.1.0)
 
-A **Fase 1** estabeleceu a seguinte estrutura:
-
-- **Scene Manager**: Máquina de estados finitos para transição entre menus e jogos.
-- **Asset Manager**: Sistema de cache com pré-conversão de formato de pixel para máxima performance.
-- **Save Manager**: Persistência de configurações (volume, skins) via JSON.
-- **Settings**: Constantes globais e caminhos de diretório.
+-   **Scene Manager**: Gerencia transições suaves (fade) entre menus e jogos.
+-   **Asset Manager**: Sistema de cache para imagens, sons e fontes.
+-   **Save Manager**: Centraliza a persistência de recordes e configurações em JSON.
+-   **Otimização de UI**: Interface limpa e responsiva, ajustada para resolução 640x360.
 
 ---
 Desenvolvido como parte da estratégia de modernização de jogos arcade.

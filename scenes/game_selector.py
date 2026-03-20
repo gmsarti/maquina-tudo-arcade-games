@@ -26,6 +26,10 @@ class GameSelector(Scene):
         from core.save_manager import SaveManager
         skin = SaveManager.get("current_skin", "default")
         self.bg = AssetManager.get_image(f"skins/{skin}/ui/bg_game_selector.png")
+        
+        # Overlay pre-calculado
+        self.overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        self.overlay.fill((0, 0, 0, 130))
 
     def process_input(self, events):
         for event in events:
@@ -53,17 +57,15 @@ class GameSelector(Scene):
             screen.fill((15, 15, 20))
         
         # Overlay semi-transparente para legibilidade
-        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        overlay.fill((0, 0, 0, 130))
-        screen.blit(overlay, (0, 0))
+        screen.blit(self.overlay, (0, 0))
         
         # Título
         title_surf = self.font_title.render("SELECIONE O JOGO", True, COLOR_ACCENT)
         title_rect = title_surf.get_rect(center=(SCREEN_WIDTH // 2, 80))
         screen.blit(title_surf, title_rect)
 
-        # Lista de jogos
-        start_y = 180
+        # Lista de jogos (Começando um pouco mais para cima)
+        start_y = 160
         for i, game in enumerate(self.games):
             color = COLOR_TEXT
             prefix = "  "

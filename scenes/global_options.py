@@ -18,6 +18,10 @@ class GlobalOptions(Scene):
         
         skin = SaveManager.get("current_skin", "default")
         self.bg = AssetManager.get_image(f"skins/{skin}/ui/bg_options.png")
+        
+        # Overlay pre-calculado
+        self.overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        self.overlay.fill((0, 0, 0, 130))
 
     def process_input(self, events):
         for event in events:
@@ -63,9 +67,7 @@ class GlobalOptions(Scene):
             screen.fill((15, 15, 20))
         
         # Overlay semi-transparente para legibilidade
-        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        overlay.fill((0, 0, 0, 130))
-        screen.blit(overlay, (0, 0))
+        screen.blit(self.overlay, (0, 0))
         
         # Título
         title_surf = self.font_title.render("OPÇÕES", True, COLOR_ACCENT)
@@ -86,7 +88,7 @@ class GlobalOptions(Scene):
                 text = f"Volume: {bar} {self.volume}%"
 
             item_surf = self.font_item.render(text, True, color)
-            item_rect = item_surf.get_rect(center=(SCREEN_WIDTH // 2, 200 + i * 60))
+            item_rect = item_surf.get_rect(center=(SCREEN_WIDTH // 2, 180 + i * 60))
             screen.blit(item_surf, item_rect)
 
         # Dicas

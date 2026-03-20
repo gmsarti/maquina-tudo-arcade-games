@@ -15,10 +15,13 @@ class MenuScene(Scene):
         
         self.font_title = AssetManager.get_font("Arial", 64)
         self.font_menu = AssetManager.get_font("Arial", 32)
-        self.font_footer = AssetManager.get_font("Arial", 18)
         
         skin = SaveManager.get("current_skin", "default")
         self.bg = AssetManager.get_image(f"skins/{skin}/ui/bg_main_menu.png")
+        
+        # Overlay pre-calculado para performance
+        self.overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        self.overlay.fill((0, 0, 0, 100))
 
     def process_input(self, events):
         for event in events:
@@ -49,13 +52,11 @@ class MenuScene(Scene):
             screen.fill((15, 15, 20))
         
         # Overlay semi-transparente para legibilidade do texto
-        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        overlay.fill((0, 0, 0, 100))
-        screen.blit(overlay, (0, 0))
+        screen.blit(self.overlay, (0, 0))
         
-        # Título
+        # Título (Posicionado um pouco mais para cima)
         title_surface = self.font_title.render("MAQUINA TUDO", True, COLOR_ACCENT)
-        title_rect = title_surface.get_rect(center=(SCREEN_WIDTH // 2, 120))
+        title_rect = title_surface.get_rect(center=(SCREEN_WIDTH // 2, 100))
         screen.blit(title_surface, title_rect)
         
         # Menu
@@ -67,10 +68,5 @@ class MenuScene(Scene):
                 prefix = "> "
             
             surf = self.font_menu.render(f"{prefix}{option}", True, color)
-            rect = surf.get_rect(center=(SCREEN_WIDTH // 2, 280 + i * 50))
+            rect = surf.get_rect(center=(SCREEN_WIDTH // 2, 230 + i * 50))
             screen.blit(surf, rect)
-
-        # Footer
-        footer_surf = self.font_footer.render("v1.0.0 | Press ENTER to Select", True, (100, 100, 100))
-        footer_rect = footer_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 30))
-        screen.blit(footer_surf, footer_rect)

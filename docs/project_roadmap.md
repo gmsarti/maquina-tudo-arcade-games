@@ -8,11 +8,11 @@ Este documento define a ordem de implementação recomendada para a Suíte Arcad
 
 ```mermaid
 graph TD
-    A[Fase 1: Fundação do Core] --> B[Fase 2: Primeiro Jogo - Flappy Bird]
-    B --> C[Fase 3: Refinamento de UI e UX]
-    C --> D[Fase 4: Jogo Avançado - Geraldo's Quest]
+    A[Fase 1: Fundação do Core]:::completed --> B[Fase 2: Primeiro Jogo - Flappy Bird]:::completed
+    B --> C[Fase 3: Refinamento de UI e UX]:::completed
+    C --> D[Fase 4: Jogo Avançado - Geraldo's Quest]:::completed
     D --> E[Fase 5: Jogo Clássico - Frogger]:::completed
-    E --> F[Fase 6: Corrida - Mine Kart]
+    E --> F[Fase 6: Corrida - Mine Kart]:::completed
     F --> G[Fase 7: Integração de Hardware e Produção]
     classDef completed fill:#4CAF50,color:#fff;
 ```
@@ -100,3 +100,9 @@ graph TD
 | **Should Have** | Geraldo's Quest, Sistema de Skins, Opções de Volume/Resolução. |
 | **Could Have** | Transições de Fade, Power-ups em Geraldo's Quest, Animações no Menu. |
 | **Won't Have** | Jogo Multiplayer Online, Download de skins via nuvem. |
+
+---
+
+> [!NOTE]
+> **Versão 0.1.0 Concluída!**
+> Todas as mecânicas core, 4 jogos e sistemas de navegação/persistência estão validados e testados.
