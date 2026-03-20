@@ -32,6 +32,10 @@ class FlappyScene(Scene):
                 if event.key == pygame.K_RETURN and self.level.game_over:
                     # Restart via Enter
                     self.level = Level()
+                
+                if event.key == pygame.K_ESCAPE:
+                    from scenes.game_selector import GameSelector
+                    self.switch_to_scene(GameSelector(), use_transition=True)
 
     def update(self):
         self.level.update()
@@ -85,7 +89,7 @@ class FlappyScene(Scene):
             surface.blit(msg_surf, msg_rect)
             
             sub_font = AssetManager.get_font(None, 24)
-            sub_surf = sub_font.render("Press ENTER to Restart", True, COLOR_TEXT)
+            sub_surf = sub_font.render("Press ENTER to Restart | ESC to Menu", True, COLOR_TEXT)
             sub_rect = sub_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60))
             surface.blit(sub_surf, sub_rect)
             

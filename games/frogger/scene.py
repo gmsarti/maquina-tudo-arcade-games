@@ -75,6 +75,6 @@ class FroggerScene(Scene):
             msg_rect = msg_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
             surface.blit(msg_surf, msg_rect)
             
-            hint_surf = self.font_ui.render("Press ENTER to Restart | ESC to Quit", True, COLOR_TEXT)
+            hint_surf = self.font_ui.render("Press ENTER to Restart | ESC to Menu", True, COLOR_TEXT)
             hint_rect = hint_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60))
             surface.blit(hint_surf, hint_rect)

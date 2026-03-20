@@ -29,9 +29,6 @@ def main():
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    running = False
                     
         # 2. Processa Entrada (FSM)
         manager.process_input(events)

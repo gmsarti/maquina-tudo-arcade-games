@@ -35,8 +35,8 @@ class GlobalOptions(Scene):
                     elif event.key == pygame. K_RIGHT:
                         self.volume = min(100, self.volume + 5)
                         self.apply_volume()
-
-                elif event.key == pygame.K_RETURN:
+                
+                if event.key == pygame.K_RETURN:
                     if self.selected_index == 2: # Voltar
                         from .menu_scene import MenuScene
                         self.switch_to_scene(MenuScene(), use_transition=True)

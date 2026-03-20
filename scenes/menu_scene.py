@@ -29,8 +29,6 @@ class MenuScene(Scene):
                     self.selected_index = (self.selected_index + 1) % len(self.options)
                 elif event.key == pygame.K_RETURN:
                     self.execute_selection()
-                elif event.key == pygame.K_ESCAPE:
-                    pygame.event.post(pygame.event.Event(pygame.QUIT))
 
     def execute_selection(self):
         if self.selected_index == 0: # Jogar

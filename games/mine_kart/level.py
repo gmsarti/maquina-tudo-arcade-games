@@ -162,3 +162,8 @@ class MineKartLevel:
             go_surf = go_font.render("GAME OVER", True, (255, 0, 0))
             go_rect = go_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
             screen.blit(go_surf, go_rect)
+            
+            hint_font = AssetManager.get_font(None, 24)
+            hint_surf = hint_font.render("Press SPACE to Restart | ESC to Menu", True, (255, 255, 255))
+            hint_rect = hint_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60))
+            screen.blit(hint_surf, hint_rect)

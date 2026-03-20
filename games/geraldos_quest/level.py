@@ -9,6 +9,8 @@ from .settings import (
     POWERUP_DURATION, INITIAL_ENEMIES, WAVE_ENEMIES_INCREMENT
 )
 from core.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+from core.save_manager import SaveManager
+from core.asset_manager import AssetManager
 
 class Level:
     def __init__(self):
@@ -20,6 +22,8 @@ class Level:
         self.score = 0
         self.game_over = False
         self.active = False
+        self.spawn_rate = SPAWN_RATE_START
+        self.powerup_timers = {"rapid_fire": 0, "speed": 0, "shield": 0}
         
         skin = SaveManager.get("current_skin", "default")
         base = f"skins/{skin}/geraldos_quest"

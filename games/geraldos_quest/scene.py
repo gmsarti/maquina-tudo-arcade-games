@@ -100,6 +100,6 @@ class GeraldoScene(Scene):
             sub_rect = sub_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 20))
             surface.blit(sub_surf, sub_rect)
             
-            hint_surf = self.font_ui.render("Press ENTER to Restart | ESC to Quit", True, (200, 200, 200))
+            hint_surf = self.font_ui.render("Press ENTER to Restart | ESC to Menu", True, (200, 200, 200))
             hint_rect = hint_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60))
             surface.blit(hint_surf, hint_rect)
