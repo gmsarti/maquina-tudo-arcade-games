@@ -1,12 +1,27 @@
 # games/frogger/frog.py
 import pygame
+from core.asset_manager import AssetManager
+from core.save_manager import SaveManager
 from .settings import GRID_SIZE, COLS, ROWS, STEP_TIME
 
 class Frog(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.Surface((GRID_SIZE - 4, GRID_SIZE - 4))
-        self.image.fill((0, 255, 0))  # Placeholder green
+        skin = SaveManager.get("current_skin", "default")
+        self.image_idle = AssetManager.get_image(f"skins/{skin}/frogger/frog_idle.png", use_alpha=True)
+        self.image_jump = AssetManager.get_image(f"skins/{skin}/frogger/frog_jump.png", use_alpha=True)
+        
+        # Se não encontrar assets, usa fallback
+        if not self.image_idle:
+            self.image_idle = pygame.Surface((GRID_SIZE - 4, GRID_SIZE - 4))
+            self.image_idle.fill((0, 255, 0))
+        if not self.image_jump:
+            self.image_jump = pygame.Surface((GRID_SIZE - 4, GRID_SIZE - 4))
+            self.image_jump.fill((100, 255, 100))
+
+        self.sfx_jump = AssetManager.get_sound(f"skins/{skin}/frogger/sfx_jump.ogg")
+
+        self.image = self.image_idle
         self.rect = self.image.get_rect()
         
         # Posição na grade (0 a COLS-1, 0 a ROWS-1)
@@ -36,6 +51,7 @@ class Frog(pygame.sprite.Sprite):
             if t >= 1.0:
                 self.is_jumping = False
                 self.pos = pygame.Vector2(self.target_pos)
+                self.image = self.image_idle # Volta para idle
         elif self.on_log:
             # Segue a velocidade da tora se não estiver pulando
             self.pos.x += self.log_speed
@@ -61,6 +77,17 @@ class Frog(pygame.sprite.Sprite):
             self.is_jumping = True
             self.jump_timer = 0
             self.on_log = False # Reseta ao pular
+            
+            # Atualiza imagem e rotação
+            self.image = self.image_jump
+            angle = 0
+            if dx > 0: angle = -90
+            elif dx < 0: angle = 90
+            elif dy > 0: angle = 180
+            if angle != 0:
+                self.image = pygame.transform.rotate(self.image_jump, angle)
+            
+            if self.sfx_jump: self.sfx_jump.play()
 
     def reset_position(self, x, y):
         self.grid_x = x

@@ -13,6 +13,8 @@ class FlappyScene(Scene):
         
         skin = SaveManager.get("current_skin", "default")
         self.bg = AssetManager.get_image(f"skins/{skin}/flappy/bg_sky.png")
+        self.ground = AssetManager.get_image(f"skins/{skin}/flappy/ground.png")
+        self.ground_x = 0
         
     def process_input(self, events):
         for event in events:
@@ -34,6 +36,12 @@ class FlappyScene(Scene):
     def update(self):
         self.level.update()
         
+        if self.level.active and not self.level.game_over:
+            from .settings import PIPE_SPEED
+            self.ground_x -= PIPE_SPEED
+            if self.ground_x <= -SCREEN_WIDTH:
+                self.ground_x = 0
+        
         if self.level.game_over:
             # Atualiza High Score
             if self.level.score > self.high_score:
@@ -51,6 +59,11 @@ class FlappyScene(Scene):
             surface.fill((15, 15, 20))
         
         self.level.draw(surface)
+        
+        # Chão
+        if self.ground:
+            surface.blit(self.ground, (self.ground_x, SCREEN_HEIGHT - self.ground.get_height()))
+            surface.blit(self.ground, (self.ground_x + SCREEN_WIDTH, SCREEN_HEIGHT - self.ground.get_height()))
         
         # Pontuação
         font = AssetManager.get_font(None, 48)

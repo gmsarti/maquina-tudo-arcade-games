@@ -1,12 +1,25 @@
 import pygame
+import math
 from .settings import BULLET_SPEED, BULLET_SIZE, BULLET_COLOR
 from core.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+from core.asset_manager import AssetManager
+from core.save_manager import SaveManager
 
 class Bullet(pygame.sprite.Sprite):
     def __init__(self, pos, direction):
         super().__init__()
-        self.image = pygame.Surface((BULLET_SIZE, BULLET_SIZE), pygame.SRCALPHA)
-        pygame.draw.circle(self.image, BULLET_COLOR, (BULLET_SIZE // 2, BULLET_SIZE // 2), BULLET_SIZE // 2)
+        
+        skin = SaveManager.get("current_skin", "default")
+        asset_node = f"skins/{skin}/geraldos_quest/bullet_normal.png"
+        self.image = AssetManager.get_image(asset_node, use_alpha=True)
+        
+        if self.image:
+            # Rotaciona para a direção do tiro
+            angle = math.degrees(math.atan2(-direction.y, direction.x))
+            self.image = pygame.transform.rotate(self.image, angle)
+        else:
+            self.image = pygame.Surface((BULLET_SIZE, BULLET_SIZE), pygame.SRCALPHA)
+            pygame.draw.circle(self.image, BULLET_COLOR, (BULLET_SIZE // 2, BULLET_SIZE // 2), BULLET_SIZE // 2)
         
         self.rect = self.image.get_rect(center=pos)
         self.pos = pygame.Vector2(pos)

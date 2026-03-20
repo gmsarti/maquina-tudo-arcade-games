@@ -4,6 +4,8 @@ from .bird import Bird
 from .pipe import Pipe
 from .settings import PIPE_FREQUENCY, PIPE_GAP, PIPE_MIN_HEIGHT, PIPE_MAX_HEIGHT
 from core.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+from core.asset_manager import AssetManager
+from core.save_manager import SaveManager
 
 class Level:
     def __init__(self):
@@ -13,6 +15,10 @@ class Level:
         self.score = 0
         self.game_over = False
         self.active = False
+        
+        skin = SaveManager.get("current_skin", "default")
+        self.sfx_hit = AssetManager.get_sound(f"skins/{skin}/flappy/sfx_hit.ogg")
+        self.sfx_point = AssetManager.get_sound(f"skins/{skin}/flappy/sfx_point.ogg")
         
     def spawn_pipes(self):
         current_time = pygame.time.get_ticks()
@@ -33,10 +39,12 @@ class Level:
         
         # Colisão com canos
         if pygame.sprite.spritecollide(bird, self.pipe_group, False):
+            if not self.game_over and self.sfx_hit: self.sfx_hit.play()
             self.game_over = True
             
         # Colisão com limites da tela
         if bird.rect.top <= 0 or bird.rect.bottom >= SCREEN_HEIGHT:
+            if not self.game_over and self.sfx_hit: self.sfx_hit.play()
             self.game_over = True
 
     def update_score(self):
@@ -47,6 +55,7 @@ class Level:
                 # Apenas um cano do par aumenta o score
                 if not pipe.rect.top < 0: # Apenas o cano de baixo conta
                     self.score += 1
+                    if self.sfx_point: self.sfx_point.play()
 
     def update(self):
         if not self.active or self.game_over:

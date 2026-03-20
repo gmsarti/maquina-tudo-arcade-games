@@ -21,14 +21,14 @@ class Level:
         self.game_over = False
         self.active = False
         
+        skin = SaveManager.get("current_skin", "default")
+        base = f"skins/{skin}/geraldos_quest"
+        self.sfx_shoot = AssetManager.get_sound(f"{base}/sfx_shoot.ogg")
+        self.sfx_enemy_hit = AssetManager.get_sound(f"{base}/sfx_enemy_hit.ogg")
+        self.sfx_powerup = AssetManager.get_sound(f"{base}/sfx_powerup.ogg")
+        self.sfx_death = AssetManager.get_sound(f"{base}/sfx_player_death.ogg")
+
         self.spawn_timer = pygame.time.get_ticks()
-        self.spawn_rate = SPAWN_RATE_START
-        
-        self.powerup_timers = {
-            "rapid_fire": 0,
-            "speed": 0,
-            "shield": 0
-        }
         
     def spawn_enemy(self):
         current_time = pygame.time.get_ticks()
@@ -45,6 +45,7 @@ class Level:
         # Bullet vs Enemy
         hits = pygame.sprite.groupcollide(self.enemy_group, self.bullet_group, True, True)
         for hit in hits:
+            if self.sfx_enemy_hit: self.sfx_enemy_hit.play()
             self.score += 10
             # Chance to drop powerup
             if random.random() < 0.1: # 10% chance
@@ -54,6 +55,7 @@ class Level:
         # Player vs Enemy
         if not player.shielded:
             if pygame.sprite.spritecollide(player, self.enemy_group, False):
+                if self.sfx_death: self.sfx_death.play()
                 self.game_over = True
         else:
             # Shield destroys enemies on contact
@@ -71,6 +73,8 @@ class Level:
         self.powerup_timers[type] = current_time + POWERUP_DURATION
         
         player = self.player_group.sprite
+        if self.sfx_powerup: self.sfx_powerup.play()
+        
         if type == "rapid_fire": player.rapid_fire = True
         elif type == "speed": player.speed_boost = True
         elif type == "shield": player.shielded = True
@@ -91,6 +95,7 @@ class Level:
         _, shoot_dir = player.get_input()
         
         if shoot_dir.length() > 0 and player.can_shoot():
+            if self.sfx_shoot: self.sfx_shoot.play()
             bullet = Bullet(player.rect.center, shoot_dir)
             self.bullet_group.add(bullet)
 

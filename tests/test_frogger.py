@@ -9,8 +9,9 @@ from games.frogger.settings import GRID_SIZE, COLS, ROWS, INITIAL_LIVES, LEVEL_T
 @pytest.fixture(autouse=True)
 def setup_pygame():
     pygame.init()
-    # A display might be needed if mask collision is used, but Surface usually suffices
-    # For Frogger we're mostly using math/rect collision except mask in cars
+    pygame.mixer.init()
+    # Need a display to use .convert() and .convert_alpha()
+    pygame.display.set_mode((640, 360), pygame.HIDDEN)
     yield
     pygame.quit()
 
@@ -64,7 +65,8 @@ def test_obstacle_wrap_around():
 
 def test_obstacle_log_width():
     log = Log(0, 2, 2, width=GRID_SIZE * 3)
-    assert log.rect.width == GRID_SIZE * 3 - 4
+    # Com sprites, a largura é EXATA (sem o -4 do placeholder)
+    assert log.rect.width == GRID_SIZE * 3
 
 # --- Level Tests ---
 

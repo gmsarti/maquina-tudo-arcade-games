@@ -1,6 +1,8 @@
 # games/frogger/level.py
 import pygame
 import random
+from core.asset_manager import AssetManager
+from core.save_manager import SaveManager
 from .frog import Frog
 from .obstacle import Vehicle, Log
 from .settings import GRID_SIZE, COLS, ROWS, LANE_SPEEDS, INITIAL_LIVES, LEVEL_TIMER
@@ -17,14 +19,22 @@ class Level:
         self.game_over = False
         self.won = False
         
+        skin = SaveManager.get("current_skin", "default")
+        self.bg = AssetManager.get_image(f"skins/{skin}/frogger/board_layout.png")
+        
+        self.sfx_death = AssetManager.get_sound(f"skins/{skin}/frogger/sfx_death.ogg")
+        self.sfx_win = AssetManager.get_sound(f"skins/{skin}/frogger/sfx_win.ogg")
+
         self._setup_lanes()
 
     def _setup_lanes(self):
         # Road Lanes: Rows 5, 6, 7
+        types = ["sedan", "sport", "truck"]
         for row in [5, 6, 7]:
             speed = LANE_SPEEDS[row]
-            for col in range(0, COLS, 4): # Espaçamento de 4 tiles
-                self.vehicles.add(Vehicle(col + random.random(), row, speed))
+            v_type = random.choice(types)
+            for col in range(0, COLS, 4 if v_type != "truck" else 6):
+                self.vehicles.add(Vehicle(col + random.random(), row, speed, type=v_type))
         
         # River Lanes: Rows 1, 2, 3
         for row in [1, 2, 3]:
@@ -78,6 +88,7 @@ class Level:
              self._handle_death()
 
     def _handle_death(self):
+        if self.sfx_death: self.sfx_death.play()
         self.lives -= 1
         if self.lives <= 0:
             self.game_over = True
@@ -86,6 +97,7 @@ class Level:
             self.timer = LEVEL_TIMER
 
     def _handle_win(self):
+        if self.sfx_win: self.sfx_win.play()
         self.score += 100 + int(self.timer * 10)
         self.frog.reset_position(COLS // 2, ROWS - 1)
         self.timer = LEVEL_TIMER
@@ -96,14 +108,17 @@ class Level:
             l.speed *= 1.1
 
     def draw(self, surface):
-        # Background: Start and Median (Grass), Road (Gray), River (Blue), Goal (Gold-ish)
-        for row in range(ROWS):
-            rect = pygame.Rect(0, row * GRID_SIZE, COLS * GRID_SIZE, GRID_SIZE)
-            color = (50, 50, 50) # Default Road
-            if row == 8 or row == 4: color = (34, 139, 34) # Grass
-            if 1 <= row <= 3: color = (0, 0, 100) # Deep Blue River
-            if row == 0: color = (50, 100, 50) # Goal area
-            pygame.draw.rect(surface, color, rect)
+        if self.bg:
+            surface.blit(self.bg, (0, 0))
+        else:
+            # Background Fallback
+            for row in range(ROWS):
+                rect = pygame.Rect(0, row * GRID_SIZE, COLS * GRID_SIZE, GRID_SIZE)
+                color = (50, 50, 50) # Default Road
+                if row == 8 or row == 4: color = (34, 139, 34) # Grass
+                if 1 <= row <= 3: color = (0, 0, 100) # Deep Blue River
+                if row == 0: color = (50, 100, 50) # Goal area
+                pygame.draw.rect(surface, color, rect)
 
         # Entidades
         self.logs.draw(surface)

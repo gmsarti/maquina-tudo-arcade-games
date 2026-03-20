@@ -22,10 +22,18 @@ class GeraldoScene(Scene):
                 if event.key == pygame.K_RETURN:
                     if not self.level.active:
                         self.level.active = True
+                        # Começa a música ao iniciar o jogo
+                        skin = SaveManager.get("current_skin", "default")
+                        bgm_path = f"assets/skins/{skin}/geraldos_quest/bgm_geraldo.ogg"
+                        if pygame.mixer.music.get_busy():
+                            pygame.mixer.music.stop()
+                        pygame.mixer.music.load(bgm_path)
+                        pygame.mixer.music.play(-1)
                     elif self.level.game_over:
                         # Restart
                         self.level = Level()
                         self.level.active = True
+                        pygame.mixer.music.play(-1)
                 
                 if event.key == pygame.K_ESCAPE:
                     from scenes.game_selector import GameSelector
@@ -35,6 +43,8 @@ class GeraldoScene(Scene):
         self.level.update()
         
         if self.level.game_over:
+            if pygame.mixer.music.get_busy():
+                pygame.mixer.music.stop()
             # Update High Score
             if self.level.score > self.high_score:
                 self.high_score = self.level.score
