@@ -1,4 +1,4 @@
-# Máquina Tudo Arcade Games (v0.1.2) 🕹️
+# Máquina Tudo Arcade Games (v0.1.4) 🕹️
 
 Suite de jogos arcade desenvolvida em Python com `pygame-ce`, otimizada para rodar em hardware de baixo custo como o Raspberry Pi 3. Esta versão marca a conclusão da **Fase 6** do projeto, entregando uma experiência multijogos completa e funcional.
 
