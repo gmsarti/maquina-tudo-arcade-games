@@ -1,6 +1,6 @@
 [project]
 name = "maquina-tudo-arcade-games"
-version = "0.1.1"
+version = "0.1.2"
 description = "Suíte de jogos arcade clássicos para Raspberry Pi utilizando pygame-ce"
 readme = "README.md"
 requires-python = ">=3.13"
