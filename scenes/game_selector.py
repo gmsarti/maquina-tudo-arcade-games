@@ -6,6 +6,7 @@ from games.flappy_bird.scene import FlappyScene
 from games.geraldos_quest.scene import GeraldoScene
 
 from games.frogger.scene import FroggerScene
+from games.mine_kart.scene import MineKartScene
 
 class GameSelector(Scene):
     """Cena de seleção de jogos."""
@@ -15,7 +16,7 @@ class GameSelector(Scene):
             {"name": "Flappy Bird", "scene": FlappyScene, "available": True},
             {"name": "Geraldo's Quest", "scene": GeraldoScene, "available": True},
             {"name": "Frogger", "scene": FroggerScene, "available": True},
-            {"name": "Junimo Kart", "scene": None, "available": False},
+            {"name": "Mine Kart", "scene": MineKartScene, "available": True},
         ]
         self.selected_index = 0
         self.font_title = AssetManager.get_font(None, 48)
