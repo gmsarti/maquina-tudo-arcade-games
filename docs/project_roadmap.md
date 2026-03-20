@@ -11,7 +11,10 @@ graph TD
     A[Fase 1: Fundação do Core] --> B[Fase 2: Primeiro Jogo - Flappy Bird]
     B --> C[Fase 3: Refinamento de UI e UX]
     C --> D[Fase 4: Jogo Avançado - Geraldo's Quest]
-    D --> E[Fase 5: Integração de Hardware e Produção]
+    D --> E[Fase 5: Jogo Clássico - Frogger]:::completed
+    E --> F[Fase 6: Corrida - Mine Kart]
+    F --> G[Fase 7: Integração de Hardware e Produção]
+    classDef completed fill:#4CAF50,color:#fff;
 ```
 
 ---
@@ -59,7 +62,27 @@ graph TD
 
 ---
 
-## **Fase 5: Hardware e Otimização Final (Semana 6)**
+## **Fase 5: Jogo Clássico - Frogger (Semana 6)**
+*Objetivo: Implementar o clássico jogo de travessia, validando mecânicas de grade e colisão discreta.*
+
+1.  **Grid Movement:** Movimentação baseada em células (tile-by-tile) com animação de transição suave.
+2.  **Lane System:** Implementar pistas de tráfego e toras de rio com velocidades e densidades variáveis.
+3.  **Collision Detection:** Detecção de colisão discreta com veículos, água e destinos.
+4.  **Lives & Progression:** Sistema de vidas, timer por tentativa e avanço de níveis com dificuldade crescente.
+
+---
+
+## **Fase 6: Corrida - Mine Kart (Semana 7)**
+*Objetivo: Implementar um jogo de corrida top-down por trilhos de mina com obstáculos.*
+
+1.  **Track Scrolling:** Rolagem vertical do cenário simulando movimento do kart pela pista.
+2.  **Obstacle System:** Geração procedural de obstáculos (pedras, buracos, outros karts) nas trilhas.
+3.  **Boost & Items:** Sistema de itens (boost de velocidade, escudo) coletáveis na pista.
+4.  **Score & Laps:** Placar de distância percorrida ou voltas, integrado ao `SaveManager` para recorde.
+
+---
+
+## **Fase 7: Hardware e Otimização Final (Semana 8)**
 *Objetivo: Preparar para o "mundo real" no Raspberry Pi 3.*
 
 1.  **GPIO Integration:** Mapear os controles físicos do arcade real.
